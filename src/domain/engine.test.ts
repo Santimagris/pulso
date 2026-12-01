@@ -530,6 +530,9 @@ describe("reservas y pases al ahorro", () => {
     d.pases.push(pase("2026-11-10", 200_000));
     d.especiales.push(especial("2026-11-10", 50_000));
     expect(computeEngine(d, "2026-11-10").reservas?.reservaGastos).toBe($(850_000));
+    // Si pasás al ahorro más de lo que tenía la reserva, el resto salió de la cuenta: la reserva queda en 0, no negativa.
+    d.pases.push(pase("2026-11-10", 1_000_000));
+    expect(computeEngine(d, "2026-11-10").reservas?.reservaGastos).toBe(0);
   });
 
   it("un gasto especial cargado después del corte sale de la reserva de gastos y de lo que sobra", () => {

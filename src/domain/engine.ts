@@ -417,7 +417,8 @@ export function computeEngine(data: Data, hoy: ISODate): EngineResult {
     ahorro: ultimo.ahorro + pasado,
     pasado,
     especiales: especialesMonto,
-    reservaGastos: ultimo.mpReserva == null ? undefined : ultimo.mpReserva - pasado - especialesMonto,
+    // Lo que pasaste al ahorro sale de la reserva mientras alcance; el resto salió de la cuenta.
+    reservaGastos: ultimo.mpReserva == null ? undefined : Math.max(0, ultimo.mpReserva - pasado - especialesMonto),
     fecha: [ultimo.fecha, ...movimientos.map((x) => x.fecha), ...especialesDespues.map((x) => x.fecha)].sort().at(-1)!,
   };
 
