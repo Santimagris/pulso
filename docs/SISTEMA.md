@@ -49,7 +49,7 @@ src/
 
 ## 4. El motor (`domain/engine.ts`)
 
-**Plan del mes** (una semana pertenece al mes de su **lunes**):
+**Plan del mes** (una semana pertenece al mes donde cae la **mayoría de sus días**, o sea el de su jueves: `monthOfWeek`. La del lunes 30/11 al 6/12 es de diciembre):
 
 ```
 ahorroDelSueldo = % × (sueldo + aguinaldo que va al presupuesto)   (o monto fijo)
@@ -57,7 +57,7 @@ tarjetas        = Σ resúmenes del mes (pagado real si ya se pagó; si no, esti
                   − compras "especiales" (salen del ahorro)
                   − corrimiento de fijos (un fijo cuenta 1 vez por mes aunque vengan 2 juntos)
 libre           = sueldo + aguinaldo al presupuesto − ahorroDelSueldo − tarjetas
-base semanal    = max(0, libre) / lunes del mes
+base semanal    = max(0, libre) / semanas del mes
 ```
 
 **Fijos de tarjeta** (`Recurrente`): la cuota de un mes es la anotada para ese mes
@@ -134,7 +134,7 @@ datos en cada render. No hay campos derivados persistidos.
 
 - **Montos en centavos enteros** (ARS y USD). Parse/format solo en los bordes (`money.ts`).
 - **Fechas en hora local** con `parseISO('yyyy-MM-dd')`; nunca `new Date('yyyy-MM-dd')` (UTC).
-- **Semana = lunes**; una semana pertenece al mes de su lunes.
+- **Semana = lunes**; una semana pertenece al mes de su jueves (`monthOfWeek`), no al de su lunes: si no, la semana en que cobrás el sueldo nuevo cargaría el déficit del mes anterior.
 - **Todo cambio de datos es una `Action`** (serializable) → `dispatch`. Nada de mutar `data`.
 - **Nada de datos personales en este repo** (es público). Los datos viven solo en `pulso-data`.
 - Lógica nueva de plata → test en `src/domain/*.test.ts` con números a mano.

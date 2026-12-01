@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 
 import { reduce, type Action } from "@/domain/actions";
 import { billEstimadoARS, billsDelMes } from "@/domain/bills";
-import { addMonthsISO, dayLabel, firstBusinessDay, monthLabel, monthOf, weekRangeLabel } from "@/domain/dates";
+import { addMonthsISO, dayLabel, firstBusinessDay, mondayOf, monthLabel, monthOf, monthOfWeek, weekRangeLabel } from "@/domain/dates";
 import { computeEngine, movidosAlAhorro, sortedCortes } from "@/domain/engine";
 import { formatARS } from "@/domain/money";
 import type { Corte, Data, GastoEspecial, Ingreso, PagoTarjeta } from "@/domain/types";
@@ -179,7 +179,7 @@ export function CorteSheet({ open, corteId }: { open: boolean; corteId?: string 
   }
 
   const iv = preview?.intervalo;
-  const sospechaTarjeta = iv && pagos.some((p) => !p.on) && iv.gasto > 2.5 * (preview?.after.meses[monthOf(fecha)]?.base ?? Infinity);
+  const sospechaTarjeta = iv && pagos.some((p) => !p.on) && iv.gasto > 2.5 * (preview?.after.meses[monthOfWeek(mondayOf(fecha))]?.base ?? Infinity);
 
   return (
     <Sheet

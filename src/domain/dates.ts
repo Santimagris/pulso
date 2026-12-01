@@ -44,14 +44,20 @@ export function monthsBetween(a: ISOMonth, b: ISOMonth): number {
   return differenceInCalendarMonths(parseISO(`${b}-01`), parseISO(`${a}-01`));
 }
 
-/** Lunes (ISO) que caen dentro del mes. Una semana pertenece al mes de su lunes. */
+/**
+ * Mes al que pertenece la semana que arranca en `lunes`: el de la mayoría de sus días (el de su jueves).
+ * Ej: la semana del lunes 30/11 al domingo 6/12 es de diciembre.
+ */
+export const monthOfWeek = (lunes: ISODate): ISOMonth => monthOf(addDaysISO(lunes, 3));
+
+/** Lunes de las semanas que pertenecen al mes (las que tienen la mayoría de sus días en él; ver `monthOfWeek`). */
 export function mondaysInMonth(month: ISOMonth): ISODate[] {
   const first = startOfMonth(parseISO(`${month}-01`));
   const last = endOfMonth(first);
   const out: ISODate[] = [];
   let d = startOfWeek(first, { weekStartsOn: 1 });
-  if (d < first) d = addDays(d, 7);
-  while (d <= last) {
+  if (addDays(d, 3) < first) d = addDays(d, 7);
+  while (addDays(d, 3) <= last) {
     out.push(toISODate(d));
     d = addDays(d, 7);
   }

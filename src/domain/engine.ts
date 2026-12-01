@@ -1,5 +1,5 @@
 import { billEspecialARS, billPresupuestoARS, billsDelMes, billTotalARS } from "./bills";
-import { addDaysISO, addMonthsISO, daysBetween, mondayOf, mondaysInMonth, monthOf, monthRange } from "./dates";
+import { addDaysISO, addMonthsISO, daysBetween, mondayOf, mondaysInMonth, monthOf, monthOfWeek, monthRange } from "./dates";
 import type { Corte, Data, ISODate, ISOMonth, Ingreso } from "./types";
 
 /**
@@ -7,7 +7,7 @@ import type { Corte, Data, ISODate, ISOMonth, Ingreso } from "./types";
  *
  * 1. Plan del mes (págate primero):
  *      libre = sueldo (+ aguinaldo si va al presupuesto) − ahorro del mes − resúmenes de tarjeta del mes
- *      base semanal = libre / lunes del mes      (una semana pertenece al mes de su lunes)
+ *      base semanal = libre / semanas del mes    (una semana es del mes de la mayoría de sus días)
  *    Los resúmenes usan el monto pagado si ya los pagaste, o el estimado si no.
  *
  * 2. Gasto del día a día (lo mide el corte, no se carga a mano):
@@ -317,7 +317,7 @@ export function computeEngine(data: Data, hoy: ISODate): EngineResult {
   let prevMes: ISOMonth | null = null;
 
   for (let w = mondayOf(inicio); w <= lunesRef; w = addDaysISO(w, 7)) {
-    const mes = monthOf(w);
+    const mes = monthOfWeek(w);
     if (prevMes !== null && mes !== prevMes && carry < 0) {
       deficitAbsorbido[prevMes] = (deficitAbsorbido[prevMes] ?? 0) - carry;
       carry = 0;
@@ -371,8 +371,8 @@ export function computeEngine(data: Data, hoy: ISODate): EngineResult {
   // Resúmenes mensuales.
   const tc = data.settings.tipoCambio;
   const primerLunes = mondayOf(inicio);
-  const mesInicio = monthOf(primerLunes);
-  const resumenes: MonthSummary[] = monthRange(mesInicio, monthOf(lunesRef)).map((mes) => {
+  const mesInicio = monthOfWeek(primerLunes);
+  const resumenes: MonthSummary[] = monthRange(mesInicio, monthOfWeek(lunesRef)).map((mes) => {
     const plan = getPlan(mes);
     const deMes = semanas.filter((s) => s.mes === mes);
     const cerr = deMes.filter((s) => s.estado === "cerrada");

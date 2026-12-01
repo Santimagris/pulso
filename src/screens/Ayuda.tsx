@@ -35,7 +35,7 @@ export function Ayuda() {
             sueldo − ahorro del mes − resúmenes de tarjeta del mes = libre para el día a día
           </p>
           <p>
-            Eso se divide por las semanas del mes (las que arrancan un lunes de ese mes). Ese es tu <b>límite base</b>. Como el ahorro sale
+            Eso se divide por las semanas del mes (cada semana es del mes donde cae la mayoría de sus días: la del lunes 30/11 al 6/12 es de diciembre). Ese es tu <b>límite base</b>. Como el ahorro sale
             primero, si respetás el límite, el ahorro está asegurado.
           </p>
         </Bloque>
